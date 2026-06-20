@@ -1,0 +1,276 @@
+/* =========================
+   DESIGN TOKENS
+========================= */
+
+:root {
+  /* Theme 1: Default */
+  --main-bg: hsl(222, 26%, 31%);
+  --keypad-bg: hsl(223, 31%, 20%);
+  --screen-bg: hsl(224, 36%, 15%);
+
+  --key-bg: hsl(0, 0%, 90%);
+  --key-shadow: hsl(28, 16%, 65%);
+  --key-text: hsl(221, 14%, 31%);
+  --key-hover: hsl(0, 0%, 100%);
+
+  --action-bg: hsl(225, 21%, 49%);
+  --action-shadow: hsl(224, 28%, 35%);
+  --action-hover: hsl(225, 29%, 61%);
+
+  --equals-bg: hsl(6, 63%, 50%);
+  --equals-shadow: hsl(6, 70%, 34%);
+  --equals-hover: hsl(6, 93%, 67%);
+  --equals-text: hsl(0, 100%, 100%);
+
+  --text-main: hsl(0, 100%, 100%);
+  --text-inverted: hsl(0, 100%, 100%);
+}
+
+body.theme-2 {
+  --main-bg: hsl(0, 0%, 90%);
+  --keypad-bg: hsl(0, 5%, 81%);
+  --screen-bg: hsl(0, 0%, 93%);
+
+  --key-bg: hsl(0, 0%, 90%);
+  --key-shadow: hsl(35, 11%, 61%);
+  --key-text: hsl(60, 10%, 19%);
+  --key-hover: hsl(0, 0%, 100%);
+
+  --action-bg: hsl(185, 42%, 37%);
+  --action-shadow: hsl(185, 58%, 25%);
+  --action-hover: hsl(185, 41%, 56%);
+
+  --equals-bg: hsl(25, 98%, 40%);
+  --equals-shadow: hsl(25, 99%, 27%);
+  --equals-hover: hsl(25, 100%, 61%);
+  --equals-text: hsl(0, 100%, 100%);
+
+  --text-main: hsl(60, 10%, 19%);
+  --text-inverted: hsl(0, 100%, 100%);
+}
+
+body.theme-3 {
+  --main-bg: hsl(268, 75%, 9%);
+  --keypad-bg: hsl(268, 71%, 12%);
+  --screen-bg: hsl(268, 71%, 12%);
+
+  --key-bg: hsl(268, 47%, 21%);
+  --key-shadow: hsl(290, 70%, 36%);
+  --key-text: hsl(52, 100%, 62%);
+  --key-hover: hsl(268, 54%, 44%);
+
+  --action-bg: hsl(281, 89%, 26%);
+  --action-shadow: hsl(285, 91%, 52%);
+  --action-hover: hsl(281, 89%, 46%);
+
+  --equals-bg: hsl(176, 100%, 44%);
+  --equals-shadow: hsl(177, 92%, 70%);
+  --equals-hover: hsl(177, 100%, 79%);
+  --equals-text: hsl(198, 20%, 13%);
+
+  --text-main: hsl(52, 100%, 62%);
+  --text-inverted: hsl(0, 100%, 100%);
+}
+
+/* =========================
+   BASE RESET
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "League Spartan", sans-serif;
+  font-weight: 700;
+  background: var(--main-bg);
+  color: var(--text-main);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+/* =========================
+   PAGE LAYOUT
+========================= */
+
+.main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 33.75rem;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.calculator-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--text-main);
+}
+
+.theme-switcher {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.625rem;
+}
+
+.theme-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.0625rem;
+  color: var(--text-main);
+}
+
+.theme-numbers {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-main);
+}
+
+.theme-input {
+  appearance: none;
+  width: 4.375rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  background: var(--keypad-bg);
+  padding: 0 0.3125rem;
+  cursor: pointer;
+}
+
+.theme-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--equals-bg);
+}
+
+.theme-input::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--equals-bg);
+}
+
+/* =========================
+   DISPLAY
+========================= */
+
+.display-panel {
+  height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 1.5rem;
+  padding: 2.5rem 2rem;
+  background: var(--screen-bg);
+  border-radius: 0.625rem;
+}
+
+.display-value {
+  margin: 0;
+  font-size: 3.5rem;
+  color: var(--text-main);
+}
+
+/* =========================
+   KEYPAD
+========================= */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 2rem;
+  background: var(--keypad-bg);
+  border-radius: 0.625rem;
+}
+
+.key {
+  height: 4rem;
+  border-radius: 0.625rem;
+  background: var(--key-bg);
+  color: var(--key-text);
+  font-size: 2.5rem;
+  box-shadow: inset 0 -0.25rem 0 var(--key-shadow);
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.key:hover {
+  background-color: var(--key-hover);
+}
+
+.key:active {
+  transform: translateY(0.125rem);
+  box-shadow: none;
+}
+
+/* DEL and RESET buttons */
+.key-action {
+  background: var(--action-bg);
+  color: var(--text-inverted);
+  font-size: 1.75rem;
+  box-shadow: inset 0 -0.25rem 0 var(--action-shadow);
+}
+
+.key-action:hover {
+  background-color: var(--action-hover);
+}
+
+/* Equals button */
+.key-equals {
+  background: var(--equals-bg);
+  color: var(--equals-text);
+  font-size: 1.75rem;
+  box-shadow: inset 0 -0.25rem 0 var(--equals-shadow);
+}
+
+.key-equals:hover {
+  background-color: var(--equals-hover);
+}
+
+.key-wide {
+  grid-column: span 2;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.attribution {
+  display: flex;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+  justify-content: center;
+}
